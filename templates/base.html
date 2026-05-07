@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Smart Transit Hub{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              night: "#06101f",
+              ink: "#0f172a",
+              sea: "#14b8a6",
+              sun: "#fbbf24",
+              mist: "#eef6ff",
+            },
+            boxShadow: { glow: "0 24px 80px rgba(20,184,166,.22)" },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 text-white selection:bg-teal-300 selection:text-slate-950"
+  >
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+      <div
+        class="absolute left-[-10rem] top-[-10rem] h-[30rem] w-[30rem] rounded-full bg-teal-500/20 blur-3xl"
+      ></div>
+      <div
+        class="absolute bottom-[-14rem] right-[-10rem] h-[34rem] w-[34rem] rounded-full bg-amber-400/15 blur-3xl"
+      ></div>
+      <div
+        class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,.08),transparent_35%),linear-gradient(180deg,#06101f_0%,#0f172a_58%,#020617_100%)]"
+      ></div>
+    </div>
+
+    <header
+      class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5"
+    >
+      <a href="/" class="flex items-center gap-3">
+        <span
+          class="grid h-11 w-11 place-items-center rounded-2xl bg-teal-400 text-slate-950 shadow-glow font-black"
+          >ST</span
+        >
+        <span>
+          <span class="block text-sm uppercase tracking-[.28em] text-teal-200"
+            >Smart Transit Hub</span
+          >
+          <span class="block text-xs text-slate-400"
+            >PITX commuter forecasting demo</span
+          >
+        </span>
+      </a>
+      <nav class="hidden items-center gap-2 md:flex">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/commuter">Commuter View</a>
+        <a class="nav-link" href="/dashboard">Operations View</a>
+      </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+  </body>
+</html>

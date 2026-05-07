@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Smart Transit Hub | Overview{% endblock %}
+{% block content %}
+<main class="mx-auto max-w-7xl px-5 pb-16 pt-6">
+  <section class="grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr]">
+    <div>
+      <div class="mb-5 inline-flex rounded-full border border-teal-300/25 bg-white/5 px-4 py-2 text-sm text-teal-100 backdrop-blur">
+        Built for a one-day hackathon • focused demo at PITX Gate 3
+      </div>
+      <h1 class="max-w-4xl text-5xl font-black leading-tight tracking-tight md:text-7xl">
+        Know the queue before it steals your time.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+        Smart Transit Hub watches a terminal queue, counts visible commuters, estimates the waiting time, and suggests what a commuter or terminal team should do next.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/commuter" class="rounded-2xl bg-teal-300 px-6 py-4 text-center font-bold text-slate-950 shadow-glow transition hover:-translate-y-0.5 hover:bg-teal-200">Open Commuter View</a>
+        <a href="/dashboard" class="rounded-2xl border border-white/15 bg-white/10 px-6 py-4 text-center font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/15">Open Operations View</a>
+      </div>
+    </div>
+
+    <div class="rounded-[2rem] border border-white/10 bg-white/10 p-4 shadow-2xl backdrop-blur-xl">
+      <div class="rounded-[1.5rem] bg-slate-950/70 p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[.22em] text-slate-400">Live sample</p>
+            <h2 class="mt-1 text-2xl font-black">PITX Gate 3</h2>
+          </div>
+          <span id="homeSource" class="rounded-full bg-teal-300/15 px-3 py-1 text-sm font-semibold text-teal-100">Loading</span>
+        </div>
+        <div class="mt-5 grid grid-cols-3 gap-3">
+          <div class="metric-card"><span>Visible people</span><strong id="homePeople">--</strong></div>
+          <div class="metric-card"><span>Wait time</span><strong id="homeWait">--</strong></div>
+          <div class="metric-card"><span>Status</span><strong id="homeLevel">--</strong></div>
+        </div>
+        <div class="mt-5 rounded-3xl border border-white/10 bg-slate-900 p-4">
+          <p class="text-sm text-slate-400">Recommended next step</p>
+          <h3 id="homeActionTitle" class="mt-2 text-xl font-bold">Loading recommendation</h3>
+          <p id="homeActionCopy" class="mt-2 text-sm leading-6 text-slate-300">Connecting to the demo feed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-14 grid gap-4 md:grid-cols-4">
+    <article class="sdg-card"><span>SDG 4</span><h3>Education access</h3><p>Students lose fewer class hours when waiting time is visible.</p></article>
+    <article class="sdg-card"><span>SDG 8</span><h3>Decent work</h3><p>Workers can protect paid hours by choosing better travel timing.</p></article>
+    <article class="sdg-card"><span>SDG 10</span><h3>Reduced inequality</h3><p>People without private cars get clearer mobility choices.</p></article>
+    <article class="sdg-card"><span>SDG 11</span><h3>Sustainable cities</h3><p>Terminals can respond to crowding before it becomes disorderly.</p></article>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

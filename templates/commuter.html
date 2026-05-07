@@ -1,0 +1,168 @@
+{% extends "base.html" %} {% block title %}Smart Transit Hub | Commuter View{%
+endblock %} {% block content %}
+<main class="mx-auto max-w-7xl px-5 pb-16 pt-4">
+  <section class="mb-6">
+    <p class="text-sm uppercase tracking-[.28em] text-teal-200">
+      Commuter View
+    </p>
+
+    <h1 class="mt-2 text-4xl font-black md:text-6xl">Choose your terminal</h1>
+
+    <p class="mt-3 max-w-2xl text-slate-300">
+      Check the queue before joining the line. This demo focuses on terminal
+      flow for SDG 11.
+    </p>
+  </section>
+
+  <section
+    class="mb-6 rounded-[2rem] border border-white/10 bg-white/10 p-4 backdrop-blur-xl"
+  >
+    <div class="mb-3 flex items-center justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-slate-300">Available terminals</p>
+
+        <p class="text-xs text-slate-400">
+          Select one feed to reduce processing load.
+        </p>
+      </div>
+
+      <span
+        id="activeTerminalMode"
+        class="rounded-full bg-teal-300/15 px-3 py-1 text-sm font-semibold text-teal-100"
+      >
+        Loading
+      </span>
+    </div>
+
+    <div id="terminalSwitcher" class="grid gap-3 md:grid-cols-2"></div>
+  </section>
+
+  <section class="grid gap-6 lg:grid-cols-[1.25fr_.75fr]">
+    <div
+      class="overflow-hidden rounded-[2rem] border border-white/10 bg-white/10 p-3 shadow-2xl backdrop-blur-xl"
+    >
+      <div class="relative overflow-hidden rounded-[1.5rem] bg-black">
+        <img
+          id="terminalVideo"
+          src=""
+          alt="Selected terminal live queue feed"
+          class="aspect-video w-full object-cover"
+        />
+
+        <div
+          class="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/70 px-3 py-2 text-sm font-bold backdrop-blur"
+        >
+          <span
+            class="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500"
+          ></span>
+          LIVE
+        </div>
+
+        <div
+          id="timestampLabel"
+          class="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-2 text-sm text-slate-200 backdrop-blur"
+        >
+          Loading feed
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR STARTS HERE -->
+    <aside class="space-y-4">
+      <!-- Current Queue Card -->
+      <div
+        class="rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur-xl"
+      >
+        <p
+          id="terminalName"
+          class="text-sm uppercase tracking-[.22em] text-teal-200"
+        >
+          Loading
+        </p>
+
+        <h2 id="terminalArea" class="mt-2 text-2xl font-black">Please wait</h2>
+
+        <div class="mt-6 flex items-end gap-2">
+          <strong id="waitMinutes" class="text-7xl font-black">--</strong>
+          <span class="pb-3 text-xl text-slate-300">mins</span>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <div class="mini-stat">
+            <span>Visible people</span>
+            <strong id="peopleCount">--</strong>
+          </div>
+
+          <div class="mini-stat">
+            <span>Queue level</span>
+            <strong id="serviceLevel">--</strong>
+          </div>
+        </div>
+
+        <p id="queueNote" class="mt-4 text-sm leading-6 text-slate-300">
+          Loading queue condition.
+        </p>
+      </div>
+
+      <!-- NEW WAIT FORECAST CARD -->
+      <div
+        class="rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur-xl"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm uppercase tracking-[.22em] text-teal-200">
+              Wait Forecast
+            </p>
+
+            <h2 class="mt-2 text-2xl font-black">Next 45 minutes</h2>
+          </div>
+
+          <span
+            id="trendLabel"
+            class="rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-slate-200"
+          >
+            --
+          </span>
+        </div>
+
+        <div id="waitForecast" class="mt-5 space-y-3"></div>
+      </div>
+
+      <!-- Best Next Move Card -->
+      <div
+        class="rounded-[2rem] border border-amber-300/20 bg-amber-300/10 p-6 backdrop-blur-xl"
+      >
+        <p class="text-sm uppercase tracking-[.22em] text-amber-100">
+          Best next move
+        </p>
+
+        <h2 id="routeTitle" class="mt-2 text-2xl font-black">
+          Loading recommendation
+        </h2>
+
+        <p id="routeMessage" class="mt-3 leading-7 text-slate-200">
+          Checking the current queue.
+        </p>
+
+        <div class="mt-4 rounded-2xl bg-black/25 p-4 text-sm text-slate-300">
+          <span id="timeSaved">--</span> possible minutes saved
+        </div>
+      </div>
+
+      <!-- Privacy Card -->
+      <div
+        class="rounded-[2rem] border border-white/10 bg-white/10 p-5 text-sm text-slate-300 backdrop-blur-xl"
+      >
+        <p>
+          <strong class="text-white">Privacy:</strong>
+          This prototype only uses anonymous counts. It does not save names or
+          faces.
+        </p>
+      </div>
+    </aside>
+    <!-- RIGHT SIDEBAR ENDS HERE -->
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/commuter.js') }}"></script>
+{% endblock %}

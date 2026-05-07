@@ -1,0 +1,59 @@
+.nav-link {
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 999px;
+  padding: .7rem 1rem;
+  color: rgb(203 213 225);
+  transition: .2s ease;
+}
+.nav-link:hover { background: rgba(255,255,255,.1); color: white; }
+.metric-card, .mini-stat, .dash-card, .sdg-card {
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.08);
+  border-radius: 1.5rem;
+  padding: 1rem;
+}
+.metric-card span, .mini-stat span, .dash-card span, .sdg-card span {
+  display: block;
+  color: rgb(148 163 184);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.metric-card strong, .mini-stat strong, .dash-card strong {
+  display: block;
+  margin-top: .4rem;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: white;
+}
+.sdg-card h3 {
+  margin-top: .65rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: white;
+}
+.sdg-card p, .dash-card p { margin-top: .35rem; color: rgb(203 213 225); font-size: .92rem; line-height: 1.55; }
+.progress-track { height: .7rem; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #14b8a6, #fbbf24); transition: width .3s ease; }
+
+.terminal-pill {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  transition: 0.2s ease;
+}
+
+.terminal-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.terminal-pill-active {
+  border-color: rgba(94, 234, 212, 0.75);
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.95), rgba(251, 191, 36, 0.85));
+  color: #06101f;
+  box-shadow: 0 24px 80px rgba(20, 184, 166, 0.22);
+}
